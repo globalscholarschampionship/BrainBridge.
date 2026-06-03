@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrainBridge Pro | System Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      .glass-panel {
+        backdrop-filter: blur(12px);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-100 dark:bg-gray-950 text-slate-800 dark:text-gray-100 min-h-screen transition-colors duration-300"
+  >
+    <div class="flex min-h-screen">
+      <aside
+        class="w-72 bg-white/80 dark:bg-gray-900/80 border-r border-slate-200 dark:border-gray-800 flex flex-col glass-panel sticky top-0 h-screen"
+      >
+        <div class="p-6 border-b border-slate-200 dark:border-gray-800">
+          <h1
+            class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent"
+          >
+            🧠 BrainBridge Pro
+          </h1>
+          <p
+            class="text-xs text-slate-400 mt-1 uppercase tracking-widest font-mono"
+          >
+            OS v4.0.0 Advanced
+          </p>
+        </div>
+        <nav class="flex-1 p-4 space-y-1.5">
+          <a
+            href="index.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition bg-blue-600 text-white font-semibold shadow-lg shadow-blue-500/20"
+            ><span>index.html</span>🏠 Dashboard Frame</a
+          >
+          <a
+            href="tasks.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800/60"
+            ><span>tasks.html</span>✅ Tasks & Matrix</a
+          >
+          <a
+            href="notes.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800/60"
+            ><span>notes.html</span>📝 Notes Hub</a
+          >
+          <a
+            href="goals.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800/60"
+            ><span>goals.html</span>🎯 Strategic Goals</a
+          >
+          <a
+            href="analytics.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800/60"
+            ><span>analytics.html</span>📈 Core Analytics</a
+          >
+        </nav>
+        <div class="p-4 border-t border-slate-200 dark:border-gray-800">
+          <button
+            onclick="window.toggleTheme()"
+            class="w-full py-3 rounded-xl bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 dark:hover:bg-gray-700 active:scale-[0.98] transition font-bold text-sm flex justify-center items-center gap-2"
+          >
+            🌗 Toggle System Theme
+          </button>
+        </div>
+      </aside>
+
+      <main class="flex-1 p-8 space-y-8 max-w-7xl mx-auto w-full">
+        <header
+          class="flex justify-between items-center border-b border-slate-200 dark:border-gray-800 pb-5"
+        >
+          <div>
+            <h2 class="text-3xl font-extrabold tracking-tight">
+              Telemetry Dashboard
+            </h2>
+            <p class="text-sm text-slate-500">
+              Cross-environmental real-time system parameters
+            </p>
+          </div>
+          <div
+            class="px-5 py-2.5 rounded-2xl bg-blue-500/10 text-blue-500 font-black font-mono text-sm border border-blue-500/20 tracking-wider shadow-sm"
+          >
+            RANK STATUS: LVL <span id="topBarLevel">1</span>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            class="p-6 bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 rounded-2xl shadow-sm hover:border-blue-500/40 transition duration-300"
+          >
+            <div
+              class="text-xs text-slate-400 font-bold uppercase tracking-wider"
+            >
+              Completed Tasks Count
+            </div>
+            <div
+              id="statTasks"
+              class="text-5xl font-black mt-3 font-mono tracking-tight"
+            >
+              0
+            </div>
+          </div>
+          <div
+            class="p-6 bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 rounded-2xl shadow-sm hover:border-blue-500/40 transition duration-300"
+          >
+            <div
+              class="text-xs text-slate-400 font-bold uppercase tracking-wider"
+            >
+              Accumulated Focus Minutes
+            </div>
+            <div
+              id="statFocus"
+              class="text-5xl font-black mt-3 font-mono text-blue-500 tracking-tight"
+            >
+              0
+            </div>
+          </div>
+          <div
+            class="p-6 bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 rounded-2xl shadow-sm hover:border-green-500/40 transition duration-300"
+          >
+            <div
+              class="text-xs text-slate-400 font-bold uppercase tracking-wider"
+            >
+              Calculated Exp Matrix Score
+            </div>
+            <div
+              id="statScore"
+              class="text-5xl font-black mt-3 font-mono text-green-500 tracking-tight"
+            >
+              100
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="p-8 bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 rounded-2xl max-w-xl shadow-md relative overflow-hidden group"
+        >
+          <div
+            class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-600"
+          ></div>
+          <h3 class="text-lg font-bold tracking-tight mb-1">
+            Focus Countdown Engine
+          </h3>
+          <p class="text-xs text-slate-400 mb-6 font-mono">
+            Interval: 25 Min / Standard Cycle
+          </p>
+
+          <div
+            id="timer"
+            class="text-7xl font-black font-mono mb-8 text-center text-blue-600 dark:text-blue-400 tracking-tighter drop-shadow-sm select-none animate-pulse"
+          >
+            25:00
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <button
+              onclick="window.startTimer()"
+              class="py-3.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm active:scale-95 transition-all shadow-md shadow-green-600/10"
+            >
+              Start Engine
+            </button>
+            <button
+              onclick="window.pauseTimer()"
+              class="py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm active:scale-95 transition-all shadow-md shadow-amber-500/10"
+            >
+              Pause State
+            </button>
+            <button
+              onclick="window.resetTimer()"
+              class="py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm active:scale-95 transition-all shadow-md shadow-rose-600/10"
+            >
+              Reset Pulse
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      window.AppState = {
+        tasks: JSON.parse(localStorage.getItem("bb_tasks")) || [],
+        focusTime: parseInt(localStorage.getItem("bb_focus_time")) || 0,
+        score: parseInt(localStorage.getItem("bb_score")) || 100,
+        level: 1,
+      };
+
+      let countdown = null;
+      let secondsRemaining =
+        parseInt(localStorage.getItem("bb_timer_state")) || 25 * 60;
+
+      document.addEventListener("DOMContentLoaded", () => {
+        window.initTheme();
+        window.updateTimerDisplay();
+        window.updateDOM();
+
+        // Dynamic continuous polling logic to keep dashboard live if multiple pages run side-by-side
+        setInterval(() => {
+          const freshTasks = JSON.parse(localStorage.getItem("bb_tasks")) || [];
+          const freshScore = parseInt(localStorage.getItem("bb_score")) || 100;
+          const freshFocus =
+            parseInt(localStorage.getItem("bb_focus_time")) || 0;
+
+          if (
+            freshTasks.length !== window.AppState.tasks.length ||
+            freshScore !== window.AppState.score ||
+            freshFocus !== window.AppState.focusTime
+          ) {
+            window.AppState.tasks = freshTasks;
+            window.AppState.score = freshScore;
+            window.AppState.focusTime = freshFocus;
+            window.updateDOM();
+          }
+        }, 1000);
+      });
+
+      window.initTheme = function () {
+        const theme = localStorage.getItem("theme") || "dark";
+        if (theme === "dark") document.documentElement.classList.add("dark");
+        else document.documentElement.classList.remove("dark");
+      };
+
+      window.toggleTheme = function () {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      };
+
+      window.startTimer = function () {
+        if (countdown) return;
+        countdown = setInterval(() => {
+          if (secondsRemaining > 0) {
+            secondsRemaining--;
+            localStorage.setItem("bb_timer_state", secondsRemaining);
+            window.updateTimerDisplay();
+          } else {
+            clearInterval(countdown);
+            countdown = null;
+            window.AppState.focusTime += 25;
+            window.AppState.score += 30;
+            localStorage.setItem("bb_focus_time", window.AppState.focusTime);
+            localStorage.setItem("bb_score", window.AppState.score);
+            localStorage.removeItem("bb_timer_state");
+            secondsRemaining = 25 * 60;
+            window.updateTimerDisplay();
+            window.updateDOM();
+            alert(
+              "🎯 Focus Cycle Complete. Score Metric Injected into Memory Grid.",
+            );
+          }
+        }, 1000);
+      };
+
+      window.pauseTimer = function () {
+        clearInterval(countdown);
+        countdown = null;
+      };
+
+      window.resetTimer = function () {
+        clearInterval(countdown);
+        countdown = null;
+        secondsRemaining = 25 * 60;
+        localStorage.removeItem("bb_timer_state");
+        window.updateTimerDisplay();
+      };
+
+      window.updateTimerDisplay = function () {
+        const el = document.getElementById("timer");
+        if (!el) return;
+        const m = Math.floor(secondsRemaining / 60)
+          .toString()
+          .padStart(2, "0");
+        const s = (secondsRemaining % 60).toString().padStart(2, "0");
+        el.textContent = `${m}:${s}`;
+      };
+
+      window.updateDOM = function () {
+        window.AppState.level = Math.floor(window.AppState.score / 150) + 1;
+        if (document.getElementById("statTasks"))
+          document.getElementById("statTasks").textContent =
+            window.AppState.tasks.filter((t) => t.completed).length;
+        if (document.getElementById("statFocus"))
+          document.getElementById("statFocus").textContent =
+            window.AppState.focusTime;
+        if (document.getElementById("statScore"))
+          document.getElementById("statScore").textContent =
+            window.AppState.score;
+        if (document.getElementById("topBarLevel"))
+          document.getElementById("topBarLevel").textContent =
+            window.AppState.level;
+      };
+    </script>
+  </body>
+</html>

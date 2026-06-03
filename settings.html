@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Architecture Settings | BrainBridge Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
+  </head>
+  <body
+    class="bg-slate-100 dark:bg-gray-950 text-slate-800 dark:text-white min-h-screen"
+  >
+    <div class="flex min-h-screen">
+      <aside
+        class="w-72 bg-white dark:bg-gray-900 border-r border-slate-200 dark:border-gray-800 flex flex-col p-6 space-y-4"
+      >
+        <h1 class="text-2xl font-bold">🧠 BrainBridge Pro</h1>
+        <nav class="flex-1 space-y-2">
+          <button
+            onclick="window.location.href = 'index.html'"
+            class="w-full text-left py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-gray-800"
+          >
+            🏠 Dashboard
+          </button>
+          <button
+            onclick="window.location.href = 'tasks.html'"
+            class="w-full text-left py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-gray-800"
+          >
+            ✅ Tasks
+          </button>
+          <button
+            onclick="window.location.href = 'notes.html'"
+            class="w-full text-left py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-gray-800"
+          >
+            📝 Notes
+          </button>
+          <button
+            onclick="window.location.href = 'goals.html'"
+            class="w-full text-left py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-gray-800"
+          >
+            🎯 Goals
+          </button>
+          <button
+            onclick="window.location.href = 'analytics.html'"
+            class="w-full text-left py-2 px-3 rounded hover:bg-slate-100 dark:hover:bg-gray-800"
+          >
+            📈 Analytics
+          </button>
+          <button
+            onclick="window.location.href = 'settings.html'"
+            class="w-full text-left py-2 px-3 rounded bg-blue-600 text-white"
+          >
+            ⚙ Settings
+          </button>
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-8">
+        <div class="quantum-card max-w-4xl mx-auto">
+          <h3 class="text-xl font-bold mb-4">Core System Settings</h3>
+          <p class="text-sm text-gray-400 mb-6">
+            Manage memory instances and data pipelines.
+          </p>
+
+          <div class="space-y-4">
+            <div
+              class="p-4 bg-slate-50 dark:bg-gray-900 rounded-xl flex justify-between items-center border border-slate-200 dark:border-gray-800"
+            >
+              <div>
+                <h4 class="font-bold">Database Purge</h4>
+                <p class="text-xs text-gray-500">
+                  Wipes all LocalStorage data modules including score loops.
+                </p>
+              </div>
+              <button
+                onclick="purgeSystemData()"
+                class="px-4 py-2 bg-red-600 text-white font-bold text-xs rounded-lg hover:bg-red-700"
+              >
+                Purge Memory
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="assets/js/app.js"></script>
+    <script>
+      function purgeSystemData() {
+        if (confirm("Confirm irreversible storage clear?")) {
+          localStorage.clear();
+          alert("Storage Purged.");
+          window.location.href = "index.html";
+        }
+      }
+    </script>
+  </body>
+</html>

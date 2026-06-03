@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrainBridge Pro | Strategic Goals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-100 dark:bg-gray-950 text-slate-800 dark:text-gray-100 min-h-screen transition-colors duration-300"
+  >
+    <div class="flex min-h-screen">
+      <aside
+        class="w-72 bg-white/80 dark:bg-gray-900/80 border-r border-slate-200 dark:border-gray-800 flex flex-col sticky top-0 h-screen"
+      >
+        <div class="p-6 border-b border-slate-200 dark:border-gray-800">
+          <h1
+            class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent"
+          >
+            🧠 BrainBridge Pro
+          </h1>
+        </div>
+        <nav class="flex-1 p-4 space-y-1.5">
+          <a
+            href="index.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800/60"
+            ><span>index.html</span>🏠 Dashboard Frame</a
+          >
+          <a
+            href="tasks.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800/60"
+            ><span>tasks.html</span>✅ Tasks & Matrix</a
+          >
+          <a
+            href="notes.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800/60"
+            ><span>notes.html</span>📝 Notes Hub</a
+          >
+          <a
+            href="goals.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition bg-blue-600 text-white font-semibold shadow-lg shadow-blue-500/20"
+            ><span>goals.html</span>🎯 Strategic Goals</a
+          >
+          <a
+            href="analytics.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800/60"
+            ><span>analytics.html</span>📈 Core Analytics</a
+          >
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-8 max-w-5xl mx-auto w-full space-y-6">
+        <div>
+          <h2 class="text-3xl font-extrabold tracking-tight">
+            Strategic Macro Milestones
+          </h2>
+          <p class="text-sm text-slate-500">
+            Log overarching long-term roadmap benchmarks
+          </p>
+        </div>
+
+        <div
+          class="p-6 bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 rounded-2xl shadow-sm space-y-4"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label
+                class="text-xs font-bold uppercase text-slate-400 tracking-wider"
+                >Milestone Description</label
+              >
+              <input
+                id="goalInput"
+                type="text"
+                placeholder="Specify objective parameter..."
+                class="w-full px-4 py-3 rounded-xl border bg-slate-50 dark:bg-gray-950 border-slate-200 dark:border-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition font-medium"
+              />
+            </div>
+            <div class="space-y-1">
+              <label
+                class="text-xs font-bold uppercase text-slate-400 tracking-wider"
+                >Target Resolution Date</label
+              >
+              <input
+                id="goalDate"
+                type="date"
+                class="w-full px-4 py-3 rounded-xl border bg-slate-50 dark:bg-gray-950 border-slate-200 dark:border-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition font-mono font-bold"
+              />
+            </div>
+          </div>
+          <button
+            onclick="window.createGoal()"
+            class="w-full py-3.5 bg-purple-600 hover:bg-purple-700 active:scale-[0.99] font-bold text-sm text-white rounded-xl transition-all shadow-md shadow-purple-600/10"
+          >
+            Initialize Milestone Node
+          </button>
+
+          <div
+            id="goalsContainer"
+            class="pt-4 border-t border-slate-100 dark:border-gray-800/80"
+          ></div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      window.AppState = {
+        goals: JSON.parse(localStorage.getItem("bb_goals")) || [],
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        window.initTheme();
+        window.updateDOM();
+      });
+
+      window.initTheme = function () {
+        const theme = localStorage.getItem("theme") || "dark";
+        if (theme === "dark") document.documentElement.classList.add("dark");
+        else document.documentElement.classList.remove("dark");
+      };
+
+      window.createGoal = function () {
+        const input = document.getElementById("goalInput");
+        const date = document.getElementById("goalDate");
+        if (!input || !input.value.trim() || !date.value) return;
+
+        window.AppState.goals.push({
+          id: Date.now(),
+          title: input.value.trim(),
+          target: date.value,
+          completed: false,
+        });
+
+        localStorage.setItem("bb_goals", JSON.stringify(window.AppState.goals));
+        input.value = "";
+        date.value = "";
+        window.updateDOM();
+      };
+
+      window.toggleGoal = function (id) {
+        window.AppState.goals = window.AppState.goals.map((g) => {
+          if (g.id === id) g.completed = !g.completed;
+          return g;
+        });
+        localStorage.setItem("bb_goals", JSON.stringify(window.AppState.goals));
+        window.updateDOM();
+      };
+
+      window.deleteGoal = function (id) {
+        window.AppState.goals = window.AppState.goals.filter(
+          (g) => g.id !== id,
+        );
+        localStorage.setItem("bb_goals", JSON.stringify(window.AppState.goals));
+        window.updateDOM();
+      };
+
+      window.updateDOM = function () {
+        const goalsContainer = document.getElementById("goalsContainer");
+        if (!goalsContainer) return;
+        goalsContainer.innerHTML = "";
+
+        if (window.AppState.goals.length === 0) {
+          goalsContainer.innerHTML = `<div class="p-8 border border-dashed border-slate-200 dark:border-gray-800 text-center text-sm text-slate-400 font-medium rounded-xl">No macro milestones currently deployed inside active track.</div>`;
+          return;
+        }
+
+        window.AppState.goals.forEach((g) => {
+          const div = document.createElement("div");
+          div.className = `flex items-center justify-between p-4 border rounded-xl mb-2.5 transition ${g.completed ? "bg-slate-50/50 dark:bg-gray-950/40 border-slate-200 dark:border-gray-900 opacity-50" : "bg-slate-50 dark:bg-gray-950 border-slate-200 dark:border-gray-800/80"}`;
+          div.innerHTML = `
+            <div class="flex items-center gap-3 cursor-pointer" onclick="window.toggleGoal(${g.id})">
+              <input type="checkbox" ${g.completed ? "checked" : ""} class="w-4 h-4 text-purple-600 focus:ring-purple-500 rounded transition cursor-pointer" onclick="event.stopPropagation(); window.toggleGoal(${g.id})">
+              <span class="${g.completed ? "line-through opacity-50" : ""} text-sm font-semibold">${g.title}</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="text-xs bg-purple-500/10 text-purple-500 px-3 py-1 rounded-full font-mono font-bold border border-purple-500/20">${g.target}</span>
+              <button onclick="window.deleteGoal(${g.id})" class="text-slate-400 hover:text-rose-500 font-bold text-sm transition">✕</button>
+            </div>
+          `;
+          goalsContainer.appendChild(div);
+        });
+      };
+    </script>
+  </body>
+</html>

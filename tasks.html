@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrainBridge Pro | Active Task Matrix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-100 dark:bg-gray-950 text-slate-800 dark:text-gray-100 min-h-screen transition-colors duration-300"
+  >
+    <div class="flex min-h-screen">
+      <aside
+        class="w-72 bg-white/80 dark:bg-gray-900/80 border-r border-slate-200 dark:border-gray-800 flex flex-col sticky top-0 h-screen"
+      >
+        <div class="p-6 border-b border-slate-200 dark:border-gray-800">
+          <h1
+            class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent"
+          >
+            🧠 BrainBridge Pro
+          </h1>
+        </div>
+        <nav class="flex-1 p-4 space-y-1.5">
+          <a
+            href="index.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800/60"
+            ><span>index.html</span>🏠 Dashboard Frame</a
+          >
+          <a
+            href="tasks.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition bg-blue-600 text-white font-semibold shadow-lg shadow-blue-500/20"
+            ><span>tasks.html</span>✅ Tasks & Matrix</a
+          >
+          <a
+            href="notes.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800/60"
+            ><span>notes.html</span>📝 Notes Hub</a
+          >
+          <a
+            href="goals.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800/60"
+            ><span>goals.html</span>🎯 Strategic Goals</a
+          >
+          <a
+            href="analytics.html"
+            class="flex items-center gap-3 w-full py-3 px-4 rounded-xl transition text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800/60"
+            ><span>analytics.html</span>📈 Core Analytics</a
+          >
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-8 max-w-5xl mx-auto w-full space-y-6">
+        <div>
+          <h2 class="text-3xl font-extrabold tracking-tight">
+            Active Task Engine Matrix
+          </h2>
+          <p class="text-sm text-slate-500">
+            Add, track, modify, and purge tactical task object instances
+          </p>
+        </div>
+
+        <div
+          class="p-6 bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 rounded-2xl shadow-sm"
+        >
+          <div class="flex gap-3 mb-6">
+            <input
+              id="taskInput"
+              type="text"
+              placeholder="Specify tactical target objective node..."
+              class="flex-1 px-4 py-3.5 rounded-xl border bg-slate-50 dark:bg-gray-950 border-slate-200 dark:border-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium transition"
+              onkeydown="if (event.key === 'Enter') window.addTask();"
+            />
+            <button
+              onclick="window.addTask()"
+              class="px-7 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white rounded-xl font-bold text-sm transition-all shadow-md shadow-blue-600/10"
+            >
+              Inject Instance
+            </button>
+          </div>
+
+          <div
+            class="flex justify-between items-center text-xs text-slate-400 font-bold uppercase tracking-wider mb-3 px-1"
+          >
+            <span>Target Record Registry</span>
+            <span id="completionRatio">0/0 Metrics Met</span>
+          </div>
+          <ul id="taskList" class="space-y-2.5"></ul>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      window.AppState = {
+        tasks: JSON.parse(localStorage.getItem("bb_tasks")) || [],
+        score: parseInt(localStorage.getItem("bb_score")) || 100,
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        window.initTheme();
+        window.updateDOM();
+      });
+
+      window.initTheme = function () {
+        const theme = localStorage.getItem("theme") || "dark";
+        if (theme === "dark") document.documentElement.classList.add("dark");
+        else document.documentElement.classList.remove("dark");
+      };
+
+      window.addTask = function () {
+        const input = document.getElementById("taskInput");
+        if (!input || !input.value.trim()) return;
+
+        window.AppState.tasks.push({
+          id: Date.now(),
+          text: input.value.trim(),
+          completed: false,
+        });
+
+        localStorage.setItem("bb_tasks", JSON.stringify(window.AppState.tasks));
+        input.value = "";
+        window.updateDOM();
+      };
+
+      window.toggleTask = function (id) {
+        window.AppState.tasks = window.AppState.tasks.map((t) => {
+          if (t.id === id) {
+            t.completed = !t.completed;
+            window.AppState.score += t.completed ? 15 : -15;
+          }
+          return t;
+        });
+        localStorage.setItem("bb_tasks", JSON.stringify(window.AppState.tasks));
+        localStorage.setItem("bb_score", window.AppState.score);
+        window.updateDOM();
+      };
+
+      window.deleteTask = function (id) {
+        window.AppState.tasks = window.AppState.tasks.filter(
+          (t) => t.id !== id,
+        );
+        localStorage.setItem("bb_tasks", JSON.stringify(window.AppState.tasks));
+        window.updateDOM();
+      };
+
+      window.updateDOM = function () {
+        const taskList = document.getElementById("taskList");
+        if (!taskList) return;
+        taskList.innerHTML = "";
+
+        const finishedCount = window.AppState.tasks.filter(
+          (t) => t.completed,
+        ).length;
+        document.getElementById("completionRatio").textContent =
+          `${finishedCount}/${window.AppState.tasks.length} Objectives Met`;
+
+        if (window.AppState.tasks.length === 0) {
+          taskList.innerHTML = `<div class="p-8 border border-dashed border-slate-200 dark:border-gray-800 text-center text-sm text-slate-400 font-medium rounded-xl">No active task parameters loaded in buffer.</div>`;
+          return;
+        }
+
+        window.AppState.tasks.forEach((t) => {
+          const li = document.createElement("li");
+          li.className = `flex justify-between items-center p-4 rounded-xl border transition duration-200 ${t.completed ? "bg-slate-50/50 dark:bg-gray-950/40 border-slate-200 dark:border-gray-900 opacity-50 line-through" : "bg-slate-50 dark:bg-gray-950 border-slate-200 dark:border-gray-800/80 hover:border-slate-300 dark:hover:border-gray-700"}`;
+          li.innerHTML = `
+            <div class="flex items-center gap-3.5 flex-1 cursor-pointer" onclick="window.toggleTask(${t.id})">
+              <input type="checkbox" ${t.completed ? "checked" : ""} class="w-5 h-5 rounded-md border-gray-300 dark:border-gray-700 text-blue-600 focus:ring-blue-500 transition cursor-pointer" onclick="event.stopPropagation(); window.toggleTask(${t.id})">
+              <span class="text-sm font-semibold">${t.text}</span>
+            </div>
+            <button onclick="window.deleteTask(${t.id})" class="text-slate-400 hover:text-rose-500 font-bold text-sm px-2 transition">✕</button>
+          `;
+          taskList.appendChild(li);
+        });
+      };
+    </script>
+  </body>
+</html>
